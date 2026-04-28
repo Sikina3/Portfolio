@@ -2,31 +2,39 @@
 set -e
 
 echo "=== Démarrage du portfolio Laravel ==="
+echo "APP_ENV=${APP_ENV}"
+echo "APP_URL=${APP_URL}"
 
 cd /var/www/html
 
-# Vérifier que APP_KEY est défini
+# Vérifier APP_KEY
 if [ -z "$APP_KEY" ]; then
-    echo "Génération de APP_KEY..."
+    echo "⚠️  APP_KEY manquant ! Génération en cours..."
     php artisan key:generate --force
+else
+    echo "✅ APP_KEY détecté"
 fi
 
-# Cache de config/routes/views pour la production
+# Permissions
+echo "Permissions storage..."
+chown -R www-data:www-data storage bootstrap/cache database
+chmod -R 775 storage bootstrap/cache
+chmod 664 database/database.sqlite 2>/dev/null || true
+
+# Cache production
 echo "Optimisation Laravel..."
+php artisan config:clear
 php artisan config:cache
 php artisan route:cache
 php artisan view:cache
 
-# Migrations (--force requis en production)
+# Migrations
 echo "Migrations base de données..."
 php artisan migrate --force
 
-# Seeder admin si premier démarrage
-php artisan db:seed --force 2>/dev/null || true
-
-# Permissions finales
-chown -R www-data:www-data storage bootstrap/cache
-chmod -R 775 storage bootstrap/cache
+# Seeder (ne plante pas si déjà fait)
+echo "Seeding..."
+php artisan db:seed --force 2>/dev/null || echo "Seeder ignoré"
 
 echo "=== Lancement Nginx + PHP-FPM ==="
 exec supervisord -c /etc/supervisord.conf
