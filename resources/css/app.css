@@ -1,0 +1,54 @@
+:root {
+    --gray50: #F0F1F3;
+    --gray100: #E6E8EB;
+    --gray200: #C3C7CE;
+    --gray300: #A5ACB5;
+    --gray400: #87909D;
+    --gray500: #697484;
+    --gray600: #556070;
+    --gray700: #424E60;
+    --gray800: #2B384C;
+    --gray900: #132238;
+    --primary100: #EDD8FF;
+    --primary200: #DBB1FF;
+    --primary300: #C98BFF;
+    --primary400: #B764FF;
+    --primary500: #A53DFF;
+    --primary600: #8431CC;
+    --primary700: #632599;
+    --primary800: #421866;
+    --primary900: #210C33;
+    --bg-white: #FFFFFF;
+    --bg-dark: var(--gray900);
+    --text-white: var(--gray50);
+    --font-main: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-image: url(../../public/images/BG.png);
+    background-size: cover;
+    color: var(--text-white);
+    font-family: var(--font-main);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade {
+    animation: fadeIn 0.8s ease forwards;
+}
