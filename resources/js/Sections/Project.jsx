@@ -8,21 +8,6 @@ import MyButton from "@/Components/MyButton";
 import AddIcon from "@mui/icons-material/Add";
 import RemoveIcon from "@mui/icons-material/Remove";
 
-// ─── Données projets ──────────────────────────────────────────────────────────
-const defaultProjects = [
-  {
-    id: 1,
-    type: "Site web",
-    nom: "RTO (Radio Toamasina Orthodoxe)",
-    description:
-      "Un Web Radio ",
-    image: null,
-    liveUrl: null,
-    stack: ["NextJS", "Docker", "PostgreSQL"],
-    screenshots: [],
-  }
-];
-
 // ─── Filtres disponibles (extraits automatiquement des projets) ──────────────
 const ALL = "Tous";
 
@@ -84,7 +69,7 @@ export default function Project({ projects: propProjects }) {
         : (typeof p.tech_stack === 'string' ? JSON.parse(p.tech_stack) : []),
     }));
 
-    return [...defaultProjects, ...dbProjects];
+    return [...dbProjects];
   }, [propProjects]);
 
   // Extrait les types uniques présents dans les données
@@ -219,6 +204,7 @@ export default function Project({ projects: propProjects }) {
                     description={project.description}
                     image={project.image}
                     liveUrl={project.liveUrl}
+                    stack={project.stack}
                     onDetails={() => setSelectedProject(project)}
                   />
                 </motion.div>

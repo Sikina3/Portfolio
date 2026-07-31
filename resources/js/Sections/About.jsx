@@ -4,10 +4,10 @@ import FacebookOutlinedIcon from '@mui/icons-material/FacebookOutlined';
 import LinkedInIcon from '@mui/icons-material/LinkedIn';
 import InstagramIcon from '@mui/icons-material/Instagram';
 import GitHubIcon from '@mui/icons-material/GitHub';
-import myPhoto from '../../../public/images/image 1.png';
+import myPhoto from '../../../public/images/izy.png';
 import MyButton from '@/Components/MyButton';
 import DownloadRoundedIcon from '@mui/icons-material/DownloadRounded';
-import { motion } from "motion/react"
+import { motion, translateAxis } from "motion/react"
 
 export default function About({ settings }) {
   return (
@@ -34,7 +34,7 @@ export default function About({ settings }) {
               width: { xs: "280px", sm: "320px", md: "380px" },
               aspectRatio: "1/1",
               overflow: "hidden",
-              border: "6px solid var(--gray50)",
+              border: "2px solid var(--gray50)",
               backgroundColor: 'var(--gray50)',
               borderRadius: "15px"
             }}
@@ -46,6 +46,7 @@ export default function About({ settings }) {
                 width: "100%",
                 height: "100%",
                 objectFit: "cover",
+                objectPosition: "center 20%",
                 display: "block",
               }}
             />
@@ -105,6 +106,10 @@ export default function About({ settings }) {
                 <MyButton nom={"Télécharger mon CV"} variant='outlined' iconLeft={<DownloadRoundedIcon />} />
               </a>
             )}
+          </Box>
+
+          <Box>
+            
           </Box>
         </Box>
       </Box>

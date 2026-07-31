@@ -28,8 +28,9 @@ Route::get('/', function () {
     ]);
 });
 
-Route::get('/login', [AdminController::class, 'showLogin'])->name('login');
-Route::post('/login', [AdminController::class, 'login']);
+$loginPath = env('ADMIN_LOGIN_PATH', 'login');
+Route::get('/' . $loginPath, [AdminController::class, 'showLogin'])->name('login');
+Route::post('/' . $loginPath, [AdminController::class, 'login']);
 Route::post('/logout', [AdminController::class, 'logout'])->name('logout');
 
 // Contact public

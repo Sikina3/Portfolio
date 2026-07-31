@@ -157,8 +157,25 @@ class AdminController extends Controller
             $data['apj_file'] = $request->file('apj_file')->store('projects/files', 'public');
         }
 
+        // Déterminer les screenshots existants conservés
+        $existingPhotos = [];
+        if ($request->has('presentation_photos_retained')) {
+            $retained = $request->presentation_photos_retained;
+            if (is_string($retained)) {
+                $retained = json_decode($retained, true) ?? [];
+            }
+            $existingPhotos = $retained;
+        } else {
+            $existingPhotos = $project->presentation_photos ?? [];
+        }
+
+        // Supprimer du disque les photos retirées
+        $removedPhotos = array_diff($project->presentation_photos ?? [], $existingPhotos);
+        foreach ($removedPhotos as $removed) {
+            \Illuminate\Support\Facades\Storage::disk('public')->delete($removed);
+        }
+
         // Nouvelles screenshots ajoutées
-        $existingPhotos = $project->presentation_photos ?? [];
         if ($request->hasFile('presentation_photos')) {
             foreach ($request->file('presentation_photos') as $photo) {
                 $existingPhotos[] = $photo->store('projects/screenshots', 'public');

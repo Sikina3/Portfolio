@@ -2,14 +2,6 @@ import Box from "@mui/joy/Box";
 import Typography from "@mui/joy/Typography";
 import { motion } from "framer-motion";
 
-// ─── Données clients (logos texte-fallback en attendant les vraies images) ───
-const defaultClients = [
-    { id: 1, nom: "Habitat Pro", logo: null },
-    { id: 2, nom: "WUSU", logo: null },
-    { id: 3, nom: "Orthodoxe Russia Toamasina", logo: null },
-    { id: 4, nom: "DigitalSub", logo: null },
-];
-
 function ClientLogo({ nom, logo }) {
     return (
         <Box
@@ -35,7 +27,7 @@ function ClientLogo({ nom, logo }) {
             }}
         >
             {logo ? (
-                <Box component="img" src={logo} alt={nom} sx={{ maxHeight: "36px", maxWidth: "120px", objectFit: "contain", filter: "grayscale(1)", opacity: 0.7, "&:hover": { filter: "grayscale(0)", opacity: 1 }, transition: "all 0.3s" }} />
+                <Box component="img" src={logo} alt={nom} sx={{ maxHeight: "36px", maxWidth: "120px", objectFit: "contain", opacity: 6, transition: "all 0.3s" }} />
             ) : (
                 <Typography
                     sx={{

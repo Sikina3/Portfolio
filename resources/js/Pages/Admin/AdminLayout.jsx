@@ -153,14 +153,6 @@ export default function AdminLayout({ children, title, currentPath }) {
                     <Typography sx={{ fontWeight: 800, fontSize: '1.15rem', color: '#1e293b', flexGrow: 1 }}>
                         {title}
                     </Typography>
-                    
-                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
-                        <Box sx={{ textAlign: 'right', display: { xs: 'none', sm: 'block' } }}>
-                            <Typography sx={{ fontSize: '0.85rem', fontWeight: 700, color: '#1e293b', lineHeight: 1 }}>Anais Muella</Typography>
-                            <Typography sx={{ fontSize: '0.7rem', color: '#64748b', fontWeight: 600 }}>Administrateur</Typography>
-                        </Box>
-                        <Avatar sx={{ width: 36, height: 36, background: 'linear-gradient(135deg, #6366f1, #a855f7)', fontSize: '0.9rem', fontWeight: 700 }}>A</Avatar>
-                    </Box>
                 </Box>
 
                 {/* Page content */}

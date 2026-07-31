@@ -1,7 +1,7 @@
 import MyButton from "@/Components/MyButton";
 import Box from "@mui/joy/Box";
 import Typography from "@mui/joy/Typography";
-import myPhoto from '../../../public/images/image 1.png';
+import myPhoto from '../../../public/images/anais.png';
 import Typewriter from "typewriter-effect";
 
 const StatCard = ({ value, label }) => (

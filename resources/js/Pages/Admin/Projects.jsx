@@ -51,6 +51,7 @@ function ProjectForm({ initial, onSubmit, processing, onClose }) {
             : (typeof initial?.tech_stack === 'string' ? JSON.parse(initial.tech_stack) : []),
         cover_photo: null,
         presentation_photos: [],
+        presentation_photos_retained: initial?.presentation_photos ?? [],
     });
 
     const [stackInput, setStackInput] = useState('');
@@ -70,6 +71,9 @@ function ProjectForm({ initial, onSubmit, processing, onClose }) {
             if (k === 'tech_stack') fd.append(k, JSON.stringify(v));
             else if (k === 'presentation_photos') {
                 Array.from(v).forEach(f => fd.append('presentation_photos[]', f));
+            }
+            else if (k === 'presentation_photos_retained') {
+                fd.append(k, JSON.stringify(v));
             }
             else if (v !== null) fd.append(k, v);
         });
@@ -143,6 +147,42 @@ function ProjectForm({ initial, onSubmit, processing, onClose }) {
                     <input type="file" accept="image/*" hidden onChange={e => setData('cover_photo', e.target.files[0])} />
                 </Box>
             </Box>
+
+            {/* Screenshots existantes */}
+            {initial && data.presentation_photos_retained && data.presentation_photos_retained.length > 0 && (
+                <Box>
+                    <Typography sx={labelSx}>Captures d'écran existantes (cliquez sur la croix pour supprimer)</Typography>
+                    <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1.5, mb: 2 }}>
+                        {data.presentation_photos_retained.map((path) => {
+                            const index = initial.presentation_photos.indexOf(path);
+                            const fullUrl = initial.screenshots && initial.screenshots[index] ? initial.screenshots[index] : `/storage/${path}`;
+                            return (
+                                <Box key={path} sx={{ position: 'relative', width: 90, height: 68, borderRadius: '8px', overflow: 'hidden', border: '1px solid #e2e8f0' }}>
+                                    <Box component="img" src={fullUrl} sx={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                                    <Box 
+                                        component="button" 
+                                        type="button" 
+                                        onClick={() => {
+                                            setData('presentation_photos_retained', data.presentation_photos_retained.filter(p => p !== path));
+                                        }}
+                                        sx={{ 
+                                            position: 'absolute', top: 4, right: 4, 
+                                            width: 18, height: 18, borderRadius: '50%', 
+                                            backgroundColor: 'rgba(239, 68, 68, 0.9)', color: '#fff', 
+                                            border: 'none', cursor: 'pointer', 
+                                            display: 'flex', alignItems: 'center', justifyContent: 'center',
+                                            transition: 'all 0.2s',
+                                            '&:hover': { backgroundColor: 'rgba(220, 38, 38, 1)', transform: 'scale(1.1)' }
+                                        }}
+                                    >
+                                        <CloseIcon sx={{ fontSize: '0.7rem' }} />
+                                    </Box>
+                                </Box>
+                            );
+                        })}
+                    </Box>
+                </Box>
+            )}
 
             {/* Screenshots */}
             <Box>

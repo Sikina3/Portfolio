@@ -44,6 +44,7 @@ export default function CardProject({
   description,
   image,
   liveUrl,
+  stack = [],
   onDetails,
 }) {
   const config = typeConfig[type] || typeConfig["Site Web"];
@@ -162,6 +163,28 @@ export default function CardProject({
           {description}
         </Typography>
 
+        {/* ── Stack tech (tags) ── */}
+        {stack && stack.length > 0 && (
+          <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.8, mt: 0.5 }}>
+            {stack.map((tech) => (
+              <Chip
+                key={tech}
+                size="sm"
+                sx={{
+                  backgroundColor: "var(--primary100, #edd8ff)",
+                  color: "var(--primary700, #632599)",
+                  fontWeight: 600,
+                  fontSize: "0.72rem",
+                  borderRadius: "6px",
+                  border: "1px solid var(--primary200, #dbb1ff)",
+                }}
+              >
+                {tech}
+              </Chip>
+            ))}
+          </Box>
+        )}
+
         {/* ── Séparateur ── */}
         <Box
           sx={{
@@ -172,71 +195,71 @@ export default function CardProject({
         />
 
         {/* ── Bouton CTA ── */}
-        {liveUrl ? (
-          <Box
-            component="a"
-            href={liveUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            sx={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 1,
-              color: config.color,
-              fontWeight: 700,
-              fontSize: "0.875rem",
-              textDecoration: "none",
-              px: 2,
-              py: 1,
-              borderRadius: "10px",
-              border: `1.5px solid ${config.color}40`,
-              backgroundColor: config.bg,
-              transition: "all 0.25s ease",
-              width: "fit-content",
-              "&:hover": {
-                backgroundColor: config.color,
-                color: "#fff",
-                borderColor: config.color,
-                transform: "translateX(3px)",
-              },
-            }}
-          >
-            <OpenInNewIcon sx={{ fontSize: "1rem" }} />
-            Voir le site
-          </Box>
-        ) : (
+        <Box sx={{ display: "flex", gap: 1.5, mt: "auto" }}>
           <Box
             component="button"
             onClick={onDetails}
             sx={{
               display: "inline-flex",
               alignItems: "center",
+              justifyContent: "center",
               gap: 1,
-              color: "var(--primary600, #4f46e5)",
+              color: "var(--primary600, #8431cc)",
               fontWeight: 700,
-              fontSize: "0.875rem",
-              textDecoration: "none",
+              fontSize: "0.82rem",
               px: 2,
               py: 1,
               borderRadius: "10px",
-              border: "1.5px solid var(--primary200, #c7d7fd)",
-              backgroundColor: "var(--primary50, #eef2ff)",
+              border: "1.5px solid var(--primary200, #dbb1ff)",
+              backgroundColor: "var(--primary50, #f5f3ff)",
               cursor: "pointer",
               transition: "all 0.25s ease",
-              width: "fit-content",
+              flex: 1,
               background: "none",
               "&:hover": {
                 backgroundColor: "var(--primary500)",
                 color: "#fff",
                 borderColor: "var(--primary500)",
-                transform: "translateX(3px)",
               },
             }}
           >
             <InfoOutlinedIcon sx={{ fontSize: "1rem" }} />
-            Voir les détails
+            Détails
           </Box>
-        )}
+          {liveUrl && (
+            <Box
+              component="a"
+              href={liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              sx={{
+                display: "inline-flex",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: 1,
+                color: config.color,
+                fontWeight: 700,
+                fontSize: "0.82rem",
+                textDecoration: "none",
+                px: 2,
+                py: 1,
+                borderRadius: "10px",
+                border: `1.5px solid ${config.color}40`,
+                backgroundColor: config.bg,
+                transition: "all 0.25s ease",
+                flex: 1,
+                "&:hover": {
+                  backgroundColor: config.color,
+                  color: "#fff",
+                  borderColor: config.color,
+                },
+              }}
+            >
+              <OpenInNewIcon sx={{ fontSize: "1rem" }} />
+              Visiter
+            </Box>
+          )}
+        </Box>
       </Box>
     </Box>
   );

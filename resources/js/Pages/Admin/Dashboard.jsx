@@ -51,7 +51,7 @@ export default function Dashboard({ stats }) {
         <AdminLayout title="Tableau de bord" currentPath="/panel">
             <Box sx={{ mb: 6 }}>
                 <Typography sx={{ fontWeight: 900, fontSize: '2rem', color: '#1e293b', mb: 0.5, letterSpacing: '-0.02em' }}>
-                    Content de vous revoir, Anais 👋
+                    Content de vous revoir, Anais
                 </Typography>
                 <Typography sx={{ color: '#64748b', fontWeight: 500, fontSize: '1rem' }}>
                     Voici l'activité de votre portfolio au cours des derniers jours.
@@ -69,43 +69,6 @@ export default function Dashboard({ stats }) {
                 ))}
             </Box>
 
-            {/* Welcome Banner */}
-            <Box
-                component={motion.div}
-                initial={{ opacity: 0, scale: 0.98 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 0.4 }}
-                sx={{
-                    background: 'linear-gradient(135deg, #1e293b 0%, #0f172a 100%)',
-                    borderRadius: '24px',
-                    p: { xs: 4, md: 6 },
-                    position: 'relative',
-                    overflow: 'hidden',
-                    display: 'flex',
-                    flexDirection: { xs: 'column', md: 'row' },
-                    alignItems: 'center',
-                    gap: 4,
-                    color: '#fff',
-                    boxShadow: '0 20px 40px rgba(15,23,42,0.2)',
-                }}
-            >
-                {/* Decorative circles */}
-                <Box sx={{ position: 'absolute', top: -40, right: -40, width: 200, height: 200, borderRadius: '50%', background: 'rgba(99,102,241,0.1)', filter: 'blur(40px)' }} />
-                <Box sx={{ position: 'absolute', bottom: -40, left: -40, width: 200, height: 200, borderRadius: '50%', background: 'rgba(168,85,247,0.1)', filter: 'blur(40px)' }} />
-
-                <Box sx={{ p: 3, borderRadius: '20px', backgroundColor: 'rgba(255,255,255,0.05)', backdropFilter: 'blur(8px)', display: 'flex', flexShrink: 0 }}>
-                    <TrendingUpIcon sx={{ fontSize: '2.5rem', color: '#818cf8' }} />
-                </Box>
-                
-                <Box sx={{ zIndex: 1 }}>
-                    <Typography sx={{ fontWeight: 800, fontSize: '1.5rem', mb: 1, letterSpacing: '-0.01em' }}>
-                        Prêt à booster votre visibilité ?
-                    </Typography>
-                    <Typography sx={{ color: 'rgba(255,255,255,0.7)', fontSize: '1.05rem', lineHeight: 1.6, maxWidth: '600px' }}>
-                        Ajoutez vos derniers projets réalisés, récoltez des témoignages de vos clients et mettez à jour vos compétences pour attirer de nouvelles opportunités.
-                    </Typography>
-                </Box>
-            </Box>
         </AdminLayout>
     );
 }

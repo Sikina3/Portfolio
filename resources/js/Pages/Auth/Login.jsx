@@ -16,7 +16,7 @@ export default function Login({ errors }) {
 
     const submit = (e) => {
         e.preventDefault();
-        post('/login');
+        post(window.location.pathname);
     };
 
     return (
